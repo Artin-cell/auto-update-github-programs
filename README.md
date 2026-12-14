@@ -1,7 +1,8 @@
 # update_starred.py
 
 Automatically update installed programs that originate from your GitHub starred repositories.
-> [!IMPORTANT] Insert your GitHub username on line 24.
+> [!IMPORTANT]
+> Insert your GitHub username on line 24!
 
 ## Overview
 
