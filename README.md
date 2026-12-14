@@ -29,8 +29,8 @@ Supported installation methods:
 
 ```bash
 # Clone or copy the script
-cp update_starred.py /home/oleg/update_starred.py
-chmod +x /home/oleg/update_starred.py
+cp update_starred.py ~/update_starred.py
+chmod +x ~/update_starred.py
 
 # Install pygame for GUI
 pip3 install pygame
@@ -43,25 +43,25 @@ export GITHUB_TOKEN=ghp_xxxxxxxxxxxx
 
 ```bash
 # Check for updates only (dry run)
-python3 /home/oleg/update_starred.py --dry-run --auto-update
+python3 ~/update_starred.py --dry-run --auto-update
 
 # Run with GUI progress bar (default)
-python3 /home/oleg/update_starred.py --auto-update
+python3 ~/update_starred.py --auto-update
 
 # Run without GUI (for cron, SSH, headless)
-python3 /home/oleg/update_starred.py --auto-update --no-gui
+python3 ~/update_starred.py --auto-update --no-gui
 
 # JSON output for scripting
-python3 /home/oleg/update_starred.py --auto-update --json
+python3 ~/update_starred.py --auto-update --json
 
 # Check only specific repositories
-python3 /home/oleg/update_starred.py --auto-update --only tangency-labs/solidcraft storytold/photocraft
+python3 ~/update_starred.py --auto-update --only tangency-labs/solidcraft storytold/photocraft
 
 # Exclude repositories
-python3 /home/oleg/update_starred.py --auto-update --exclude Artin-cell/TFT-Watch
+python3 ~/update_starred.py --auto-update --exclude Artin-cell/TFT-Watch
 
 # Use different GitHub user
-python3 /home/oleg/update_starred.py --auto-update --user torvalds
+python3 ~/update_starred.py --auto-update --user torvalds
 ```
 
 ### Fish Shell Function
@@ -70,7 +70,7 @@ Add to `~/.config/fish/functions/up-prog.fish`:
 
 ```fish
 function up-prog --description 'Update starred repos with GUI'
-    python3 /home/oleg/update_starred.py --auto-update $argv
+    python3 ~/update_starred.py --auto-update $argv
 end
 ```
 
@@ -149,8 +149,8 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /home/oleg/update_starred.py --auto-update --no-gui
-User=oleg
+ExecStart=/usr/bin/python3 %h/update_starred.py --auto-update --no-gui
+User=%u
 Environment=DISPLAY=:0
 ```
 
@@ -181,7 +181,7 @@ sudo systemctl enable --now update-starred.timer
 crontab -e
 
 # Add (runs at minute 0 of every hour)
-0 * * * * /usr/bin/python3 /home/oleg/update_starred.py --auto-update --no-gui >> /home/oleg/update_starred.log 2>&1
+0 * * * * /usr/bin/python3 ~/update_starred.py --auto-update --no-gui >> ~/update_starred.log 2>&1
 ```
 
 ## Configuration
